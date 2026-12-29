@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
     tests:
-        name: Tests (PHP ${{ matrix.php }})
+        name: Tests (PHP ${{ matrix.php }}, version ${{ matrix.version }})
         runs-on: ubuntu-latest
         timeout-minutes: 30
 
@@ -43,7 +43,10 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                php: ['8.0', '8.5']
+                # as a release, and as the development version that projects can ask for
+                include:
+                    - { php: '8.0', version: '2.3.x-dev' }
+                    - { php: '8.5', version: '2.3.9999' }
 
         env:
             PACKAGE_DIR: vendor/se7enxweb/ezplatform-richtext
@@ -67,15 +70,15 @@ jobs:
             - name: Install the package in a new project
               env:
                   COMPOSER_NO_INTERACTION: 1
-                  PACKAGE: '{"type":"path","url":"../package","options":{"symlink":false,"versions":{"se7enxweb/ezplatform-richtext":"2.3.9999"}}}'
+                  PACKAGE: '{"type":"path","url":"../package","options":{"symlink":false,"versions":{"se7enxweb/ezplatform-richtext":"${{ matrix.version }}"}}}'
               run: |
                   composer create-project --no-install --no-scripts --no-progress "se7enxweb/exponential-platform-legacy:~3.3.0" project
                   cd project
                   composer config repositories.package "$PACKAGE"
-                  composer require --no-update "se7enxweb/ezplatform-richtext:2.3.9999"
+                  composer require --no-update "se7enxweb/ezplatform-richtext:${{ matrix.version }}"
                   composer require --dev --no-update "phpunit/phpunit:^9.5" "matthiasnoback/symfony-config-test:^4.1" "matthiasnoback/symfony-dependency-injection-test:^4.1"
                   composer update --no-scripts --no-progress
-                  composer show se7enxweb/ezplatform-richtext | grep -F '2.3.9999'
+                  composer show se7enxweb/ezplatform-richtext | grep -F '${{ matrix.version }}'
                   # the original package beside it would be loaded instead of the changed files
                   test ! -e vendor/ezsystems/ezplatform-richtext
 

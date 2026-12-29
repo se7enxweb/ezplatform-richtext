@@ -9,6 +9,7 @@ on:
 
 jobs:
     cs-fix:
+        if: github.repository_owner == 'ibexa'
         name: Run code style check
         runs-on: ubuntu-22.04
         strategy:
@@ -34,6 +35,7 @@ jobs:
               run: composer run-script check-cs -- --format=checkstyle | cs2pr
 
     tests:
+        if: github.repository_owner == 'ibexa'
         name: Tests
         runs-on: ubuntu-22.04
         timeout-minutes: 10
@@ -72,6 +74,7 @@ jobs:
               run: composer run-script --timeout=600 test
 
     integration-tests-postgres:
+        if: github.repository_owner == 'ibexa'
         name: PostgreSQL integration tests
         needs: tests
         services:
@@ -123,6 +126,7 @@ jobs:
                     DATABASE: "pgsql://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/testdb"
 
     integration-tests-mysql:
+        if: github.repository_owner == 'ibexa'
         name: MySQL integration tests
         needs: tests
         services:
@@ -175,6 +179,7 @@ jobs:
                 env:
                     DATABASE: "mysql://mysql:mysql@127.0.0.1:${{ job.services.mysql.ports[3306] }}/testdb"
     solr-integration:
+        if: github.repository_owner == 'ibexa'
         name: "Solr integration tests"
         runs-on: ubuntu-22.04
         timeout-minutes: 10

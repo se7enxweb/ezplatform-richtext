@@ -10,6 +10,7 @@ on:
 
 jobs:
     richtext:
+        if: github.repository_owner == 'ibexa'
         name: "Richtext browser tests"
         uses: ibexa/gh-workflows/.github/workflows/browser-tests.yml@main
         with:

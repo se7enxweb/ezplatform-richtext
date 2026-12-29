@@ -45,6 +45,8 @@ trait RichTextSetupFactoryTrait
             new FileLocator(__DIR__ . '/../../../../lib/eZ/settings')
         );
         $loader->load('common.yaml');
+        // the path in common.yaml only fits when the tests run in the directory of the package
+        $containerBuilder->setParameter('ezrichtext.resources', dirname(__DIR__, 5) . '/src/lib/eZ/RichText/Resources');
 
         $containerBuilder->addCompilerPass(new Compiler\RichTextHtml5ConverterPass());
     }

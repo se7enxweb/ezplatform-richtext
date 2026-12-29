@@ -82,7 +82,11 @@
         </xsl:attribute>
       </xsl:if>
       <xsl:call-template name="ezattribute"/>
-      <xsl:value-of select="./text()"/>
+      <!-- Iterate over all text nodes: since libxml2 2.14 adjacent CDATA sections are no longer merged. -->
+      <!-- Text can also be inside of other elements. Attributes, settings, information and rendered content are no text. -->
+      <xsl:for-each select=".//text()[not(ancestor::docbook:ezattribute or ancestor::docbook:ezconfig or ancestor::docbook:info or ancestor::ezpayload)]">
+        <xsl:value-of select="."/>
+      </xsl:for-each>
     </xsl:element>
   </xsl:template>
 

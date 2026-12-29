@@ -45,7 +45,7 @@ jobs:
                   php-version: ${{ matrix.php }}
                   coverage: none
                   extensions: intl, xsl, gd, curl, mbstring, pdo_sqlite
-                  tools: composer:v2
+                  tools: composer:v2, phpunit:9.6
 
             - name: Validate composer.json
               run: composer validate --no-check-lock --no-check-publish
@@ -57,6 +57,9 @@ jobs:
                   if php -r 'exit(PHP_VERSION_ID >= 80000 ? 0 : 1);'; then export COMPOSER_IGNORE_PLATFORM_REQ=php+; fi
                   composer update --no-dev --no-progress --no-interaction
                   git checkout -- composer.json
+
+            - name: Literal text test
+              run: phpunit --no-configuration --bootstrap vendor/autoload.php tests/lib/eZ/RichText/Converter/LiteralTextTest.php
 
             - name: Lint PHP files
               run: find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null

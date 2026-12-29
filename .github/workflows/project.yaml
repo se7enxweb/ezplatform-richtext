@@ -7,6 +7,7 @@ on:
     push:
         branches:
             - '2.3'
+            - '2.3-se7enx'
     pull_request: ~
     workflow_dispatch: ~
 
@@ -46,6 +47,8 @@ jobs:
 
         env:
             PACKAGE_DIR: vendor/se7enxweb/ezplatform-richtext
+            # notices about outdated code are printed, they do not make a job red; errors and failures do
+            SYMFONY_DEPRECATIONS_HELPER: 'max[total]=999999'
 
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -73,6 +76,8 @@ jobs:
                   composer require --dev --no-update "phpunit/phpunit:^9.5" "matthiasnoback/symfony-config-test:^4.1" "matthiasnoback/symfony-dependency-injection-test:^4.1"
                   composer update --no-scripts --no-progress
                   composer show se7enxweb/ezplatform-richtext | grep -F '2.3.9999'
+                  # the original package beside it would be loaded instead of the changed files
+                  test ! -e vendor/ezsystems/ezplatform-richtext
 
             - name: Text in literal blocks
               if: ${{ !cancelled() }}

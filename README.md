@@ -78,6 +78,8 @@ the following is the main one supported:
 For migrating from eZ Publish's XMLText format, have a look at the seperate [XMLText Field Type](https://github.com/ezsystems/ezplatform-xmltext-fieldtype).
 
 ## COPYRIGHT
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+
 Copyright (C) 1999-2018 eZ Systems AS. All rights reserved.
 
 ## LICENSE
